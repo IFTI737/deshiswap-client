@@ -8,6 +8,8 @@ import type { Listing } from './api-types';
 import { useSession } from './auth-client';
 
 interface WishlistValue {
+  /** False until the saved ids of the signed-in user are loaded. */
+  isReady: boolean;
   isSaved: (listingId: string) => boolean;
   toggle: (listingId: string) => Promise<void>;
 }
@@ -27,7 +29,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
     let isActive = true;
     apiRequest<Listing[]>('/users/me/wishlist')
       .then((listings) => isActive && setSaved({ userId, ids: listings.map((listing) => listing._id) }))
-      .catch(() => undefined); // Hearts simply stay empty; the page itself still works.
+      .catch(() => isActive && setSaved({ userId, ids: [] })); // Hearts stay empty; the page itself still works.
     return () => {
       isActive = false;
     };
@@ -53,7 +55,8 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
     [ids, router, userId]
   );
 
-  const value = useMemo(() => ({ isSaved: (id: string) => ids.includes(id), toggle }), [ids, toggle]);
+  const isReady = Boolean(userId) && saved?.userId === userId;
+  const value = useMemo(() => ({ isReady, isSaved: (id: string) => ids.includes(id), toggle }), [isReady, ids, toggle]);
   return <WishlistContext value={value}>{children}</WishlistContext>;
 }
 

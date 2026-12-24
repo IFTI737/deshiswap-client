@@ -49,6 +49,17 @@ export const apiSend = <T = null>(method: 'POST' | 'PATCH' | 'PUT' | 'DELETE', p
 
 export const apiPaginated = async <T>(path: string): Promise<Paginated<T>> => readBody<Paginated<T>>(await send(path));
 
+/** Lists that every visitor can read, so no login is needed. */
+export const publicPaginated = async <T>(path: string): Promise<Paginated<T>> => {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, { cache: 'no-store' });
+  } catch {
+    throw new ApiError(503, 'We could not reach the server. Check your connection and try again.', 'SERVICE_UNAVAILABLE');
+  }
+  return readBody<Paginated<T>>(response);
+};
+
 export const apiFile = async (path: string): Promise<Blob> => {
   const response = await send(path);
   if (!response.ok) await readBody(response);

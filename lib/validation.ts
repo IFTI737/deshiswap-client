@@ -1,3 +1,4 @@
+import type { Dispatch, FormEvent, SetStateAction } from 'react';
 /** Form rules shared by the pages and the auth server. The Express API checks everything again. */
 
 export const PASSWORD_RULE = 'Use 6 or more characters with an upper case and a lower case letter';
@@ -41,3 +42,11 @@ export const registrationError = (body: Record<string, unknown>): string => {
       : '')
   );
 };
+
+/** Put on a <form>: when someone edits a field, its old error message goes away. */
+export const clearErrorOnEdit =
+  <T extends object>(setErrors: Dispatch<SetStateAction<T>>) =>
+  (event: FormEvent<HTMLFormElement>) => {
+    const { id } = event.target as HTMLInputElement;
+    setErrors((current) => (id in current ? { ...current, [id]: undefined } : current));
+  };

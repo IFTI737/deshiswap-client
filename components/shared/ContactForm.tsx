@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/form';
+import { clearErrorOnEdit } from '@/lib/validation';
 
 /** Opens the visitor's own email app with the message filled in, so nothing is lost or faked. */
 export function ContactForm({ email }: { email: string }) {
@@ -23,7 +24,7 @@ export function ContactForm({ email }: { email: string }) {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="space-y-4">
+    <form noValidate onSubmit={handleSubmit} onChange={clearErrorOnEdit(setErrors)} className="space-y-4">
       <Field id="subject" label="Subject" error={errors.subject}>
         <Input id="subject" maxLength={100} value={subject} aria-invalid={Boolean(errors.subject)} onChange={(event) => setSubject(event.target.value)} />
       </Field>

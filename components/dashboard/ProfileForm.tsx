@@ -16,7 +16,7 @@ import { useSession } from '@/lib/auth-client';
 import { formatDate } from '@/lib/format';
 import { ROLE_LABELS } from '@/lib/roles';
 import { useApi } from '@/lib/use-api';
-import { businessDescriptionError, businessNameError, nameError, phoneError } from '@/lib/validation';
+import { clearErrorOnEdit, businessDescriptionError, businessNameError, nameError, phoneError } from '@/lib/validation';
 
 function ProfileFields({ profile }: { profile: UserProfile }) {
   const router = useRouter();
@@ -71,7 +71,7 @@ function ProfileFields({ profile }: { profile: UserProfile }) {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="max-w-2xl space-y-5 rounded-card border bg-surface p-5 sm:p-7">
+    <form noValidate onSubmit={handleSubmit} onChange={clearErrorOnEdit(setErrors)} className="max-w-2xl space-y-5 rounded-card border bg-surface p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <ProfileImagePicker name={values.name} image={profile.image} file={photo} onChange={setPhoto} />
         <div className="text-sm text-muted">

@@ -10,7 +10,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { apiSend, errorMessage } from '@/lib/api';
 import type { UserProfile } from '@/lib/api-types';
 import { useApi } from '@/lib/use-api';
-import { nameError, phoneError } from '@/lib/validation';
+import { clearErrorOnEdit, nameError, phoneError } from '@/lib/validation';
 
 const EMPTY = { name: '', phone: '', address: '', city: '', note: '' };
 type Values = typeof EMPTY;
@@ -64,7 +64,7 @@ function ShippingForm({ listingId, profile }: { listingId: string; profile?: Use
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="space-y-4">
+    <form noValidate onSubmit={handleSubmit} onChange={clearErrorOnEdit(setErrors)} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="name" label="Receiver name" error={errors.name}>
           <Input {...control('name')} autoComplete="name" />

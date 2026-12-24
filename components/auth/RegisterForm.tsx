@@ -12,7 +12,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { apiSend, forgetToken, uploadImage } from '@/lib/api';
 import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
-import { businessDescriptionError, businessNameError, emailError, nameError, PASSWORD_RULE, passwordError } from '@/lib/validation';
+import { clearErrorOnEdit, businessDescriptionError, businessNameError, emailError, nameError, PASSWORD_RULE, passwordError } from '@/lib/validation';
 import { PasswordInput } from './PasswordInput';
 
 const ACCOUNT_TYPES = [
@@ -86,7 +86,7 @@ export function RegisterForm({ initialType }: { initialType: 'buy' | 'sell' }) {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="space-y-4">
+    <form noValidate onSubmit={handleSubmit} onChange={clearErrorOnEdit(setErrors)} className="space-y-4">
       {errors.form ? (
         <p role="alert" className="rounded-lg bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
           {errors.form}

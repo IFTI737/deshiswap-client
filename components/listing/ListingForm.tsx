@@ -12,6 +12,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { apiSend, errorMessage, uploadImage } from '@/lib/api';
 import type { Category, ListingCondition } from '@/lib/api-types';
 import { CONDITION_LABELS } from '@/lib/format';
+import { clearErrorOnEdit } from '@/lib/validation';
 
 const MAX_IMAGES = 5;
 const MIN_PRICE = 100;
@@ -115,7 +116,7 @@ export function ListingForm({ categories, listing }: ListingFormProps) {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="max-w-3xl space-y-5 rounded-card border bg-surface p-5 sm:p-7">
+    <form noValidate onSubmit={handleSubmit} onChange={clearErrorOnEdit(setErrors)} className="max-w-3xl space-y-5 rounded-card border bg-surface p-5 sm:p-7">
       <fieldset>
         <legend className="mb-1.5 text-sm font-semibold">Photos</legend>
         <ul className="flex flex-wrap gap-3">

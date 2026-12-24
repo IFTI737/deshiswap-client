@@ -9,7 +9,7 @@ import { Field, Input } from '@/components/ui/form';
 import { Spinner } from '@/components/ui/spinner';
 import { forgetToken } from '@/lib/api';
 import { authClient } from '@/lib/auth-client';
-import { emailError } from '@/lib/validation';
+import { clearErrorOnEdit, emailError } from '@/lib/validation';
 import { PasswordInput } from './PasswordInput';
 
 export function LoginForm({ redirectTo }: { redirectTo: string }) {
@@ -41,7 +41,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="space-y-4">
+    <form noValidate onSubmit={handleSubmit} onChange={clearErrorOnEdit(setErrors)} className="space-y-4">
       {errors.form ? (
         <p role="alert" className="rounded-lg bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
           {errors.form}

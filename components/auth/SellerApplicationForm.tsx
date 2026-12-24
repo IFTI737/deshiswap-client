@@ -14,7 +14,7 @@ import { apiRequest, errorMessage } from '@/lib/api';
 import type { SellerApplication } from '@/lib/api-types';
 import { formatDate } from '@/lib/format';
 import { useApi } from '@/lib/use-api';
-import { businessDescriptionError, businessNameError } from '@/lib/validation';
+import { clearErrorOnEdit, businessDescriptionError, businessNameError } from '@/lib/validation';
 
 const DOCUMENT_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
@@ -23,7 +23,7 @@ function ApplicationForm({ application, onSent }: { application: SellerApplicati
   const [businessName, setBusinessName] = useState(application?.businessName ?? '');
   const [businessDescription, setBusinessDescription] = useState(application?.businessDescription ?? '');
   const [file, setFile] = useState<File | null>(null);
-  const [errors, setErrors] = useState<{ name?: string; description?: string; file?: string }>({});
+  const [errors, setErrors] = useState<{ businessName?: string; businessDescription?: string; file?: string }>({});
   const [isBusy, setIsBusy] = useState(false);
   const hasDocument = application?.status === 'pending' && application.hasDocument;
 
@@ -43,8 +43,8 @@ function ApplicationForm({ application, onSent }: { application: SellerApplicati
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found = {
-      name: businessNameError(businessName),
-      description: businessDescriptionError(businessDescription),
+      businessName: businessNameError(businessName),
+      businessDescription: businessDescriptionError(businessDescription),
       file: file || hasDocument ? '' : 'Add a photo or PDF of your NID',
     };
     setErrors(found);
@@ -59,6 +59,7 @@ function ApplicationForm({ application, onSent }: { application: SellerApplicati
     try {
       await apiRequest('/seller-applications', { method: 'POST', body: form });
       toast.success('Application sent. We will notify you after the review.');
+      setFile(null);
       onSent();
       router.refresh();
     } catch (error) {
@@ -69,16 +70,16 @@ function ApplicationForm({ application, onSent }: { application: SellerApplicati
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="space-y-4">
-      <Field id="businessName" label="Shop or business name" error={errors.name}>
-        <Input id="businessName" value={businessName} aria-invalid={Boolean(errors.name)} onChange={(event) => setBusinessName(event.target.value)} />
+    <form noValidate onSubmit={handleSubmit} onChange={clearErrorOnEdit(setErrors)} className="space-y-4">
+      <Field id="businessName" label="Shop or business name" error={errors.businessName}>
+        <Input id="businessName" value={businessName} aria-invalid={Boolean(errors.businessName)} onChange={(event) => setBusinessName(event.target.value)} />
       </Field>
-      <Field id="businessDescription" label="What will you sell?" hint="20 to 500 characters" error={errors.description}>
+      <Field id="businessDescription" label="What will you sell?" hint="20 to 500 characters" error={errors.businessDescription}>
         <Textarea
           id="businessDescription"
           maxLength={500}
           value={businessDescription}
-          aria-invalid={Boolean(errors.description)}
+          aria-invalid={Boolean(errors.businessDescription)}
           onChange={(event) => setBusinessDescription(event.target.value)}
         />
       </Field>

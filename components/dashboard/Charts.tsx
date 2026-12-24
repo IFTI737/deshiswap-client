@@ -51,7 +51,7 @@ export function MonthlyChart<T extends { month: string }>({ data, series, isMone
               contentStyle={{ borderRadius: 10, borderColor: '#d9e2db' }}
             />
             {series.map(({ key, label }, index) => (
-              <Bar key={key} dataKey={key as string} name={label} fill={COLORS[index]} radius={[4, 4, 0, 0]} maxBarSize={40} />
+              <Bar key={key} dataKey={key as string} name={label} fill={COLORS[index]} radius={[4, 4, 0, 0]} maxBarSize={40} isAnimationActive={false} />
             ))}
           </BarChart>
         </ResponsiveContainer>

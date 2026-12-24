@@ -102,6 +102,7 @@ export function AdminListings({ categories }: { categories: Category[] }) {
           {
             name: 'sort',
             label: 'Sort by',
+            emptyLabel: 'Newest first',
             options: [
               ['popular', 'Most viewed'],
               ['price-asc', 'Price: low to high'],

@@ -15,6 +15,8 @@ export interface ListFilter {
   label: string;
   /** Leave out for a date box. */
   options?: readonly (readonly [value: string, label: string])[];
+  /** Text of the choice that changes nothing. "All" when left out. */
+  emptyLabel?: string;
 }
 
 interface ResourceListProps<T> {
@@ -62,12 +64,12 @@ export function ResourceList<T extends { _id: string }>({
               </span>
             </label>
           ) : null}
-          {filters.map(({ name, label, options }) => (
+          {filters.map(({ name, label, options, emptyLabel = 'All' }) => (
             <label key={name} className="min-w-36 flex-1 text-sm font-semibold sm:flex-none">
               {label}
               {options ? (
                 <Select value={values[name]} onChange={(event) => update({ [name]: event.target.value })} className="mt-1.5 font-normal">
-                  <option value="">All</option>
+                  <option value="">{emptyLabel}</option>
                   {options.map(([value, text]) => (
                     <option key={value} value={value}>
                       {text}

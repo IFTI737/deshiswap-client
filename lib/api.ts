@@ -6,25 +6,36 @@ import { API_URL, ApiError, readBody, type Paginated } from './api-shared';
 export { ApiError, type Paginated } from './api-shared';
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
+let pendingToken: Promise<string> | null = null;
 
-/** The JWT lives only in memory. It is reused until one minute before it expires. */
-const getToken = async (): Promise<string> => {
-  if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) {
-    return cachedToken.value;
+const requestToken = async (): Promise<string> => {
+  const { data, error } = await authClient.token();
+  if (error && error.status !== 401) {
+    throw new ApiError(error.status || 503, 'We could not check your login. Please try again in a moment.', 'SERVICE_UNAVAILABLE');
   }
-  const { data } = await authClient.token();
-  if (!data?.token) {
-    cachedToken = null;
-    throw new ApiError(401, 'Your session has expired. Please sign in again.', 'AUTH_UNAUTHORIZED');
-  }
+  if (!data?.token) throw new ApiError(401, 'Your session has expired. Please sign in again.', 'AUTH_UNAUTHORIZED');
+
   const payload = JSON.parse(atob(data.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) as { exp: number };
   cachedToken = { value: data.token, expiresAt: payload.exp * 1000 };
-  return cachedToken.value;
+  return data.token;
+};
+
+/**
+ * The JWT lives only in memory. It is reused until one minute before it expires,
+ * and requests that start together share one token request.
+ */
+const getToken = (): Promise<string> => {
+  if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) return Promise.resolve(cachedToken.value);
+  pendingToken ??= requestToken().finally(() => {
+    pendingToken = null;
+  });
+  return pendingToken;
 };
 
 /** Call on sign in and sign out, so one account never uses the token of another. */
 export const forgetToken = (): void => {
   cachedToken = null;
+  pendingToken = null;
 };
 
 const send = async (path: string, init: RequestInit = {}): Promise<Response> => {

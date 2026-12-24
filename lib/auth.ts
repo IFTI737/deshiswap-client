@@ -29,6 +29,8 @@ export const auth = betterAuth({
       }
     : {},
   session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
+  // Every dashboard page reads these two, so they must not hit the limit. Login and register stay limited.
+  rateLimit: { customRules: { '/token': false, '/get-session': false } },
   // Profiles are changed only through our API, which validates every field.
   disabledPaths: ['/update-user', '/change-email', '/delete-user'],
   user: {

@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', 'Anek Bangla Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Anek Latin Variable', 'Anek Bangla Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Leaf green and marigold, the colours of a haat stall. */
+  --color-background: #f5f8f4;
+  --color-surface: #ffffff;
+  --color-ink: #12241d;
+  --color-muted: #55685f;
+  --color-line: #d9e2db;
+  --color-soft: #e8f0ea;
+  --color-primary: #0d5c46;
+  --color-primary-dark: #08392c;
+  --color-marigold: #f7b518;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(18 36 29 / 0.05), 0 8px 24px -16px rgb(18 36 29 / 0.25);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-stretch: 108%;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* A shop price tag with a punched hole. Used for every price on the site. */
+@utility price-tag {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.25rem;
+  padding-inline: 1.5rem 0.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  background: radial-gradient(circle at 0.9rem 50%, transparent 0.2rem, var(--color-marigold) 0.24rem);
+  clip-path: polygon(0.7rem 0, 100% 0, 100% 100%, 0.7rem 100%, 0 50%);
+}

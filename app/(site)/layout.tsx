@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { AssistantWidget } from '@/components/assistant/AssistantWidget';
 import { Footer } from '@/components/shared/Footer';
 import { Navbar } from '@/components/shared/Navbar';
 
@@ -13,6 +14,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <AssistantWidget />
     </>
   );
 }

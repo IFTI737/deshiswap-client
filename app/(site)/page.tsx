@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { AskAssistant } from '@/components/assistant/AskAssistant';
 import { FeaturedListings, PopularCategories, Testimonials } from '@/components/home/DynamicSections';
 import { Hero } from '@/components/home/Hero';
 import { SectionHeading } from '@/components/home/SectionHeading';
@@ -23,6 +24,8 @@ export default function HomePage() {
           <FeaturedListings />
         </Suspense>
       </section>
+
+      <AskAssistant />
 
       <HowItWorks />
 

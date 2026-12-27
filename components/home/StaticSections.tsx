@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { BadgeCheck, Bot, CreditCard, MessageSquareText, PackageCheck, ScanSearch, Tag, UserPlus, type LucideIcon } from 'lucide-react';
 import { Reveal } from '@/components/shared/Reveal';
-import { Badge } from '@/components/shared/StatusBadge';
 import { buttonVariants } from '@/components/ui/button';
 import { SectionHeading } from './SectionHeading';
 
@@ -38,12 +37,12 @@ export function HowItWorks() {
   );
 }
 
-const REASONS: [icon: LucideIcon, title: string, text: string, soon?: boolean][] = [
+const REASONS: [icon: LucideIcon, title: string, text: string][] = [
   [BadgeCheck, 'Verified Sellers', 'An admin checks every seller application and NID before the first listing.'],
   [ScanSearch, 'Moderated Listings', 'Each product is reviewed before buyers can see it.'],
   [CreditCard, 'Secure Payments', 'Card payments go through Stripe and are confirmed on our server.'],
   [MessageSquareText, 'Community Reviews', 'Only buyers who received their order can rate a seller.'],
-  [Bot, 'AI Shopping Assistant', 'Describe what you need and get matching listings from the marketplace.', true],
+  [Bot, 'AI Shopping Assistant', 'Describe what you need and get matching listings from the marketplace.'],
 ];
 
 export function WhyChooseUs() {
@@ -56,13 +55,11 @@ export function WhyChooseUs() {
         </p>
       </div>
       <ul className="divide-y rounded-card border bg-surface shadow-card">
-        {REASONS.map(([Icon, title, text, soon]) => (
+        {REASONS.map(([Icon, title, text]) => (
           <li key={title} className="flex gap-4 p-5">
             <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" />
             <div>
-              <h3 className="flex flex-wrap items-center gap-2 text-lg font-bold">
-                {title} {soon ? <Badge tone="amber">Coming soon</Badge> : null}
-              </h3>
+              <h3 className="text-lg font-bold">{title}</h3>
               <p className="text-muted">{text}</p>
             </div>
           </li>

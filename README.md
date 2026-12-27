@@ -25,6 +25,7 @@ Stripe runs in test mode. Pay with card `4242 4242 4242 4242`, any future date a
 
 - Register as a buyer or a seller with email and password. Google login appears when its keys are set
 - Browse listings with search, category, condition, price and location filters, sorting and pagination
+- **DeshiSwap Assistant**: an AI chat that understands English, Bangla and Banglish and recommends real listings as cards
 - Wishlist, Stripe checkout, order tracking, refund requests, reviews and PDF receipts
 - Sellers upload an NID, wait for approval, then manage listings and shipments
 - Admins manage users, sellers, listings, categories, orders, transactions and reviews

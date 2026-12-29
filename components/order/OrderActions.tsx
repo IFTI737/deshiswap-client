@@ -21,7 +21,7 @@ const DIALOGS: Record<Step, { title: string; description: string; confirmLabel: 
   },
   delivered: {
     title: 'Mark as delivered?',
-    description: 'This finishes the order. Please make sure the buyer has the product.',
+    description: 'This finishes the order. Do this only after the product has arrived.',
     confirmLabel: 'Yes, it is delivered',
     success: 'Order marked as delivered',
   },
